@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starblade Girls Rumble</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="topbar" aria-label="game status">
+      <div class="brand">
+        <span class="mark"></span>
+        <div>
+          <h1>Starblade Girls Rumble</h1>
+          <p>Prototype 08</p>
+        </div>
+      </div>
+      <div class="status">
+        <div class="fighter" id="p1Status">
+          <strong>Player</strong>
+          <div class="bar"><i></i></div>
+          <div class="energy"><i></i></div>
+          <div class="skill"><i></i></div>
+          <span>0%</span>
+          <small>3 LIFE</small>
+        </div>
+        <div class="fighter rival" id="p2Status">
+          <strong>Rival</strong>
+          <div class="bar"><i></i></div>
+          <div class="energy"><i></i></div>
+          <div class="skill"><i></i></div>
+          <span>0%</span>
+          <small>3 LIFE</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage-wrap">
+      <canvas id="game" width="1280" height="720"></canvas>
+      <div class="overlay menu" id="mainMenu">
+        <div class="menu-panel">
+          <h2>Starblade Girls Rumble</h2>
+          <p>Cyberpunk platform fighting prototype</p>
+          <div class="difficulty" aria-label="difficulty">
+            <button class="difficulty-btn active" data-difficulty="easy" type="button">Easy</button>
+            <button class="difficulty-btn" data-difficulty="normal" type="button">Normal</button>
+            <button class="difficulty-btn" data-difficulty="hard" type="button">Hard</button>
+          </div>
+          <button id="menuStartButton" type="button">Choose Fighter</button>
+        </div>
+      </div>
+      <div class="overlay" id="selectScreen">
+        <div class="select-head">
+          <h2>Choose Fighter</h2>
+          <button id="startButton" type="button">Start</button>
+        </div>
+        <div class="roster" id="roster"></div>
+        <div class="stage-select">
+          <h3>Choose Stage</h3>
+          <div class="stage-grid" id="stageGrid"></div>
+        </div>
+      </div>
+      <div class="banner" id="banner" hidden></div>
+      <div class="results" id="resultsPanel" hidden></div>
+      <div class="touch-controls" aria-label="touch controls">
+        <div class="dpad">
+          <button class="touch-btn up" data-key="KeyW" type="button" aria-label="Up">▲</button>
+          <button class="touch-btn left" data-key="KeyA" type="button" aria-label="Left">◀</button>
+          <button class="touch-btn down" data-key="KeyS" type="button" aria-label="Down">▼</button>
+          <button class="touch-btn right" data-key="KeyD" type="button" aria-label="Right">▶</button>
+        </div>
+        <div class="action-pad">
+          <button class="touch-btn attack" data-key="KeyJ" type="button">ATK</button>
+          <button class="touch-btn swap" data-key="KeyK" type="button">WPN</button>
+          <button class="touch-btn skill-act" data-key="KeyI" type="button">SKL</button>
+          <button class="touch-btn ult" data-key="KeyL" type="button">ULT</button>
+        </div>
+      </div>
+      <div class="end-actions" id="endActions" hidden>
+        <button id="rematchButton" type="button">Rematch</button>
+        <button id="backToSelectButton" type="button">Fighter Select</button>
+        <button id="backToMenuButton" type="button">Main Menu</button>
+      </div>
+    </section>
+
+    <section class="loadout">
+      <div>
+        <span>Player Weapon</span>
+        <strong id="p1Weapon">Light Saber</strong>
+      </div>
+      <div>
+        <span>Rival Weapon</span>
+        <strong id="p2Weapon">Giant Scythe</strong>
+      </div>
+      <div>
+        <span>Special</span>
+        <strong>I skill / L ultimate / P pause</strong>
+      </div>
+      <button id="resetButton" type="button">Reset</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
